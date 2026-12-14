@@ -7,6 +7,11 @@
     "course-data": {
       "command": "node",
       "args": ["${workspaceFolder}/tools/mcp-local/server.js"]
+    },
+    "mcp-db": {
+      "command": "node",
+      "type": "stdio",
+      "args": ["${workspaceFolder}/tools/mcp-db/server.js"]
     }
   }
 }
