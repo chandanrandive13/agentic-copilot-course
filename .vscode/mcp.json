@@ -12,6 +12,11 @@
       "command": "node",
       "type": "stdio",
       "args": ["${workspaceFolder}/tools/mcp-db/server.js"]
+    },
+    "playwright": {
+      "command": "npx",
+      "type": "stdio",
+      "args": ["@playwright/mcp@latest", "--browser", "msedge"]
     }
   }
 }
