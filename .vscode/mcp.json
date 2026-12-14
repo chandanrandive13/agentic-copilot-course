@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "jira-mock": {
+      "command": "node",
+      "args": ["${workspaceFolder}/tools/mcp-jira-mock/server.js"]
+    },
+    "course-data": {
+      "command": "node",
+      "args": ["${workspaceFolder}/tools/mcp-local/server.js"]
+    }
+  }
+}

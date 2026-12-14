@@ -31,10 +31,12 @@ Today's files include the two starters for Labs 14 and 15. Pull them into your c
 ```bash
 cd $COURSE
 git checkout main
-git pull --no-rebase --no-edit https://github.com/kirtimaan-verity/agentic-copilot-course.git main
+git pull --no-rebase --no-edit -X ours https://github.com/kirtimaan-verity/agentic-copilot-course.git main
 git push origin main
 ls starters/          # expect: lab14  lab15
 ```
+
+`-X ours` means: where you already have your own version of a file (an agent, `mcp.json`, a doc you generated), **yours is kept**; anything you are missing — for example an agent from a lab you did not finish — is added from the trainer's copy. Reference solutions for Labs 01–09 are in `solutions/`.
 
 During the Lab 13 demo, create `docs/orchestration-notes.md` and write three observations: what held, what slipped, and which failure you would refuse to accept in production. Lab 14 starts from them.
 

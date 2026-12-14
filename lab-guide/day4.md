@@ -24,16 +24,18 @@
 
 ## Start of Day 4: get today's updates (2 minutes)
 
-Today's files include the read-only database server for Lab 10. Pull them into your copy, exactly as on Day 3:
+Today's files include the read-only database server for Lab 10, and every file Labs 01–09 should have left in your repository (the Day 3 agents, `.vscode/mcp.json`, the Day 3 docs). Pull them into your copy:
 
 ```bash
 cd $COURSE
 git checkout main
-git pull --no-rebase --no-edit https://github.com/kirtimaan-verity/agentic-copilot-course.git main
+git pull --no-rebase --no-edit -X ours https://github.com/kirtimaan-verity/agentic-copilot-course.git main
 git push origin main
 npm install
-ls tools/          # expect: mcp-db  mcp-jira-mock  mcp-local
+ls tools/ .github/agents/   # expect: mcp-db mcp-jira-mock mcp-local, and hello-reviewer, requirements-analyst, test-planner, test-designer
 ```
+
+`-X ours` means: where you already have your own version of a file (an agent, `mcp.json`, a doc you generated), **yours is kept**; anything you are missing — for example an agent from a lab you did not finish — is added from the trainer's copy. Reference solutions for Labs 01–09 are in `solutions/`.
 
 If Lab 09 is not finished, finish it in the catch-up time at the end of today, after Lab 12.
 

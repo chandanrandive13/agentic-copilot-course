@@ -27,9 +27,11 @@ After Lab 16 and the n8n and Dify sessions there is an hour of catch-up. Finish 
 ```bash
 cd $COURSE
 git checkout main
-git pull --no-rebase --no-edit https://github.com/kirtimaan-verity/agentic-copilot-course.git main
+git pull --no-rebase --no-edit -X ours https://github.com/kirtimaan-verity/agentic-copilot-course.git main
 git push origin main
 ```
+
+`-X ours` means: where you already have your own version of a file (an agent, `mcp.json`, a doc you generated), **yours is kept**; anything you are missing — for example an agent from a lab you did not finish — is added from the trainer's copy. Reference solutions for Labs 01–09 are in `solutions/`.
 
 ---
 
