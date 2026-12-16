@@ -82,7 +82,7 @@ Add the following:
 ---
 name: test-data
 description: Generates schema-valid, PII-masked synthetic datasets and seed scripts from the live database schema.
-tools: ['search', 'read', 'edit', 'terminal', 'mcp-db/get_schema', 'mcp-db/run_query']
+tools: ['search', 'read', 'edit', 'execute', 'mcp-db/get_schema', 'mcp-db/run_query']
 ---
 You are a test data engineer.
 
@@ -236,7 +236,7 @@ Add the following:
 ---
 name: selector-medic
 description: Diagnoses selector failures, ranks repair candidates from a live DOM snapshot, patches the spec, re-runs it, and opens a PR.
-tools: ['search', 'read', 'edit', 'terminal', 'playwright/*']
+tools: ['search', 'read', 'edit', 'execute', 'playwright/*']
 ---
 You are a test automation repair specialist.
 

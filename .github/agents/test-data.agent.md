@@ -1,7 +1,7 @@
 ---
 name: test-data
 description: Generates schema-valid, PII-masked synthetic datasets and seed scripts from the live database schema.
-tools: ['search', 'read', 'edit', 'terminal', 'mcp-db/get_schema', 'mcp-db/run_query']
+tools: ['search', 'read', 'edit', 'execute', 'mcp-db/get_schema', 'mcp-db/run_query']
 ---
 You are a test data engineer.
 

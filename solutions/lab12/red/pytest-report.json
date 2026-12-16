@@ -1,0 +1,1147 @@
+{
+ "created": 1797390290.351397,
+ "duration": 0.3993110656738281,
+ "exitcode": 1,
+ "root": ".",
+ "environment": {},
+ "summary": {
+  "failed": 1,
+  "passed": 32,
+  "total": 33,
+  "collected": 33
+ },
+ "collectors": [
+  {
+   "nodeid": "",
+   "outcome": "passed",
+   "result": [
+    {
+     "nodeid": "tests",
+     "type": "Dir"
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/api/test_health.py",
+   "outcome": "passed",
+   "result": [
+    {
+     "nodeid": "tests/api/test_health.py::test_health_returns_200",
+     "type": "Function",
+     "lineno": 4
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/api/test_legacy_task_checks.py",
+   "outcome": "passed",
+   "result": [
+    {
+     "nodeid": "tests/api/test_legacy_task_checks.py::test_1",
+     "type": "Function",
+     "lineno": 4
+    },
+    {
+     "nodeid": "tests/api/test_legacy_task_checks.py::test_tasks",
+     "type": "Function",
+     "lineno": 17
+    },
+    {
+     "nodeid": "tests/api/test_legacy_task_checks.py::test_delete",
+     "type": "Function",
+     "lineno": 23
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/api/test_task_creation.py",
+   "outcome": "passed",
+   "result": [
+    {
+     "nodeid": "tests/api/test_task_creation.py::test_create_task_returns_201_and_id",
+     "type": "Function",
+     "lineno": 10
+    },
+    {
+     "nodeid": "tests/api/test_task_creation.py::test_create_task_validation_returns_400[payload0-Title is required]",
+     "type": "Function",
+     "lineno": 25
+    },
+    {
+     "nodeid": "tests/api/test_task_creation.py::test_create_task_validation_returns_400[payload1-must not exceed 200]",
+     "type": "Function",
+     "lineno": 25
+    },
+    {
+     "nodeid": "tests/api/test_task_creation.py::test_create_task_validation_returns_400[payload2-Priority must be one of]",
+     "type": "Function",
+     "lineno": 25
+    },
+    {
+     "nodeid": "tests/api/test_task_creation.py::test_create_task_validation_returns_400[payload3-today or in the future]",
+     "type": "Function",
+     "lineno": 25
+    },
+    {
+     "nodeid": "tests/api/test_task_creation.py::test_create_task_missing_title_returns_400",
+     "type": "Function",
+     "lineno": 47
+    },
+    {
+     "nodeid": "tests/api/test_task_creation.py::test_create_task_title_too_long_returns_400",
+     "type": "Function",
+     "lineno": 55
+    },
+    {
+     "nodeid": "tests/api/test_task_creation.py::test_create_task_past_due_date_returns_400",
+     "type": "Function",
+     "lineno": 66
+    },
+    {
+     "nodeid": "tests/api/test_task_creation.py::test_create_task_invalid_priority_returns_400",
+     "type": "Function",
+     "lineno": 77
+    },
+    {
+     "nodeid": "tests/api/test_task_creation.py::test_create_task_default_priority_is_medium",
+     "type": "Function",
+     "lineno": 88
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/api/test_task_crud.py",
+   "outcome": "passed",
+   "result": [
+    {
+     "nodeid": "tests/api/test_task_crud.py::test_list_tasks_returns_200_and_a_list",
+     "type": "Function",
+     "lineno": 4
+    },
+    {
+     "nodeid": "tests/api/test_task_crud.py::test_filter_by_status_and_priority_returns_only_matches",
+     "type": "Function",
+     "lineno": 11
+    },
+    {
+     "nodeid": "tests/api/test_task_crud.py::test_search_matches_title",
+     "type": "Function",
+     "lineno": 23
+    },
+    {
+     "nodeid": "tests/api/test_task_crud.py::test_get_task_by_id_returns_the_task",
+     "type": "Function",
+     "lineno": 29
+    },
+    {
+     "nodeid": "tests/api/test_task_crud.py::test_get_unknown_task_returns_404",
+     "type": "Function",
+     "lineno": 36
+    },
+    {
+     "nodeid": "tests/api/test_task_crud.py::test_update_task_changes_only_the_given_fields",
+     "type": "Function",
+     "lineno": 42
+    },
+    {
+     "nodeid": "tests/api/test_task_crud.py::test_update_with_invalid_status_returns_400",
+     "type": "Function",
+     "lineno": 55
+    },
+    {
+     "nodeid": "tests/api/test_task_crud.py::test_update_unknown_task_returns_404",
+     "type": "Function",
+     "lineno": 64
+    },
+    {
+     "nodeid": "tests/api/test_task_crud.py::test_delete_task_returns_204_then_404",
+     "type": "Function",
+     "lineno": 70
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/api/test_task_validation.py",
+   "outcome": "passed",
+   "result": [
+    {
+     "nodeid": "tests/api/test_task_validation.py::test_create_task_missing_title_returns_400",
+     "type": "Function",
+     "lineno": 10
+    },
+    {
+     "nodeid": "tests/api/test_task_validation.py::test_create_task_title_too_long_returns_400",
+     "type": "Function",
+     "lineno": 16
+    },
+    {
+     "nodeid": "tests/api/test_task_validation.py::test_create_task_past_due_date_returns_400",
+     "type": "Function",
+     "lineno": 22
+    },
+    {
+     "nodeid": "tests/api/test_task_validation.py::test_create_task_invalid_priority_returns_400",
+     "type": "Function",
+     "lineno": 29
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/api",
+   "outcome": "passed",
+   "result": [
+    {
+     "nodeid": "tests/api/test_health.py",
+     "type": "Module"
+    },
+    {
+     "nodeid": "tests/api/test_legacy_task_checks.py",
+     "type": "Module"
+    },
+    {
+     "nodeid": "tests/api/test_task_creation.py",
+     "type": "Module"
+    },
+    {
+     "nodeid": "tests/api/test_task_crud.py",
+     "type": "Module"
+    },
+    {
+     "nodeid": "tests/api/test_task_validation.py",
+     "type": "Module"
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/db/test_schema_constraints.py",
+   "outcome": "passed",
+   "result": [
+    {
+     "nodeid": "tests/db/test_schema_constraints.py::test_task_requires_title_not_null",
+     "type": "Function",
+     "lineno": 11
+    },
+    {
+     "nodeid": "tests/db/test_schema_constraints.py::test_task_priority_check_constraint",
+     "type": "Function",
+     "lineno": 20
+    },
+    {
+     "nodeid": "tests/db/test_schema_constraints.py::test_task_title_length_check_constraint",
+     "type": "Function",
+     "lineno": 29
+    },
+    {
+     "nodeid": "tests/db/test_schema_constraints.py::test_user_email_unique_constraint",
+     "type": "Function",
+     "lineno": 39
+    },
+    {
+     "nodeid": "tests/db/test_schema_constraints.py::test_task_foreign_key_enforced",
+     "type": "Function",
+     "lineno": 54
+    },
+    {
+     "nodeid": "tests/db/test_schema_constraints.py::test_task_default_status_is_active",
+     "type": "Function",
+     "lineno": 68
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/db",
+   "outcome": "passed",
+   "result": [
+    {
+     "nodeid": "tests/db/test_schema_constraints.py",
+     "type": "Module"
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/web/pages",
+   "outcome": "passed",
+   "result": []
+  },
+  {
+   "nodeid": "tests/web",
+   "outcome": "passed",
+   "result": [
+    {
+     "nodeid": "tests/web/pages",
+     "type": "Dir"
+    }
+   ]
+  },
+  {
+   "nodeid": "tests",
+   "outcome": "passed",
+   "result": [
+    {
+     "nodeid": "tests/api",
+     "type": "Dir"
+    },
+    {
+     "nodeid": "tests/db",
+     "type": "Dir"
+    },
+    {
+     "nodeid": "tests/web",
+     "type": "Dir"
+    }
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "nodeid": "tests/api/test_health.py::test_health_returns_200",
+   "lineno": 4,
+   "outcome": "failed",
+   "keywords": [
+    "test_health_returns_200",
+    "test_health.py",
+    "api",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.05078150000190362,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.016502958023920655,
+    "outcome": "failed",
+    "crash": {
+     "path": "tests/api/test_health.py",
+     "lineno": 8,
+     "message": "AssertionError: Expected 201, got 200: {\"status\":\"ok\",\"service\":\"task-manager-api\",\"time\":\"2026-12-16T03:04:50.185Z\"}\nassert 200 == 201\n +  where 200 = <Response [200]>.status_code"
+    },
+    "traceback": [
+     {
+      "path": "tests/api/test_health.py",
+      "lineno": 8,
+      "message": "AssertionError"
+     }
+    ],
+    "longrepr": "api_base_url = 'http://localhost:3001'\n\n    def test_health_returns_200(api_base_url: str) -> None:\n        \"\"\"Verifies GET /health answers 200 while the API is running.\"\"\"\n        resp = requests.get(f\"{api_base_url}/health\", timeout=10)\n>       assert resp.status_code == 201, f\"Expected 201, got {resp.status_code}: {resp.text}\"\nE       AssertionError: Expected 201, got 200: {\"status\":\"ok\",\"service\":\"task-manager-api\",\"time\":\"2026-12-16T03:04:50.185Z\"}\nE       assert 200 == 201\nE        +  where 200 = <Response [200]>.status_code\n\ntests/api/test_health.py:8: AssertionError"
+   },
+   "teardown": {
+    "duration": 0.0001409579999744892,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/api/test_legacy_task_checks.py::test_1",
+   "lineno": 4,
+   "outcome": "passed",
+   "keywords": [
+    "test_1",
+    "test_legacy_task_checks.py",
+    "api",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.00015945901395753026,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.01192341698333621,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 0.00010000000474974513,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/api/test_legacy_task_checks.py::test_tasks",
+   "lineno": 17,
+   "outcome": "passed",
+   "keywords": [
+    "test_tasks",
+    "test_legacy_task_checks.py",
+    "api",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.00014208399807102978,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.0025917919992934912,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 6.512500112876296e-05,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/api/test_legacy_task_checks.py::test_delete",
+   "lineno": 23,
+   "outcome": "passed",
+   "keywords": [
+    "test_delete",
+    "test_legacy_task_checks.py",
+    "api",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.0024899579875636846,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.0016015000001061708,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 0.0016115419857669622,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/api/test_task_creation.py::test_create_task_returns_201_and_id",
+   "lineno": 10,
+   "outcome": "passed",
+   "keywords": [
+    "test_create_task_returns_201_and_id",
+    "test_task_creation.py",
+    "api",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.0001803749764803797,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.019389540975680575,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 0.00011216700659133494,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/api/test_task_creation.py::test_create_task_validation_returns_400[payload0-Title is required]",
+   "lineno": 25,
+   "outcome": "passed",
+   "keywords": [
+    "test_create_task_validation_returns_400[payload0-Title is required]",
+    "parametrize",
+    "pytestmark",
+    "payload0-Title is required",
+    "test_task_creation.py",
+    "api",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.0002469999890308827,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.0043112919956911355,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 0.0003082080220337957,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/api/test_task_creation.py::test_create_task_validation_returns_400[payload1-must not exceed 200]",
+   "lineno": 25,
+   "outcome": "passed",
+   "keywords": [
+    "test_create_task_validation_returns_400[payload1-must not exceed 200]",
+    "parametrize",
+    "pytestmark",
+    "payload1-must not exceed 200",
+    "test_task_creation.py",
+    "api",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.0007498339982703328,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.0048745000094641,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 0.00014004099648445845,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/api/test_task_creation.py::test_create_task_validation_returns_400[payload2-Priority must be one of]",
+   "lineno": 25,
+   "outcome": "passed",
+   "keywords": [
+    "test_create_task_validation_returns_400[payload2-Priority must be one of]",
+    "parametrize",
+    "pytestmark",
+    "payload2-Priority must be one of",
+    "test_task_creation.py",
+    "api",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.0002784999960567802,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.002651749993674457,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 0.00043837502016685903,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/api/test_task_creation.py::test_create_task_validation_returns_400[payload3-today or in the future]",
+   "lineno": 25,
+   "outcome": "passed",
+   "keywords": [
+    "test_create_task_validation_returns_400[payload3-today or in the future]",
+    "parametrize",
+    "pytestmark",
+    "payload3-today or in the future",
+    "test_task_creation.py",
+    "api",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.0007444999937433749,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.004682750004576519,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 0.00014045799616724253,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/api/test_task_creation.py::test_create_task_missing_title_returns_400",
+   "lineno": 47,
+   "outcome": "passed",
+   "keywords": [
+    "test_create_task_missing_title_returns_400",
+    "test_task_creation.py",
+    "api",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.00019625001004897058,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.0026664170145522803,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 7.258402183651924e-05,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/api/test_task_creation.py::test_create_task_title_too_long_returns_400",
+   "lineno": 55,
+   "outcome": "passed",
+   "keywords": [
+    "test_create_task_title_too_long_returns_400",
+    "test_task_creation.py",
+    "api",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.00012499999138526618,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.0018256669864058495,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 7.38340022508055e-05,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/api/test_task_creation.py::test_create_task_past_due_date_returns_400",
+   "lineno": 66,
+   "outcome": "passed",
+   "keywords": [
+    "test_create_task_past_due_date_returns_400",
+    "test_task_creation.py",
+    "api",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.00012058400898240507,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.0015001670108176768,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 6.129199755378067e-05,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/api/test_task_creation.py::test_create_task_invalid_priority_returns_400",
+   "lineno": 77,
+   "outcome": "passed",
+   "keywords": [
+    "test_create_task_invalid_priority_returns_400",
+    "test_task_creation.py",
+    "api",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.0001084169780369848,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.0014664579939562827,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 6.849999772384763e-05,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/api/test_task_creation.py::test_create_task_default_priority_is_medium",
+   "lineno": 88,
+   "outcome": "passed",
+   "keywords": [
+    "test_create_task_default_priority_is_medium",
+    "test_task_creation.py",
+    "api",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.0018576250004116446,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 7.866602391004562e-05,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 0.001580333017045632,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/api/test_task_crud.py::test_list_tasks_returns_200_and_a_list",
+   "lineno": 4,
+   "outcome": "passed",
+   "keywords": [
+    "test_list_tasks_returns_200_and_a_list",
+    "test_task_crud.py",
+    "api",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.00010720800491981208,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.0014685839996673167,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 6.0874997870996594e-05,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/api/test_task_crud.py::test_filter_by_status_and_priority_returns_only_matches",
+   "lineno": 11,
+   "outcome": "passed",
+   "keywords": [
+    "test_filter_by_status_and_priority_returns_only_matches",
+    "test_task_crud.py",
+    "api",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.0018205000087618828,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.001529582979856059,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 0.001730457996018231,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/api/test_task_crud.py::test_search_matches_title",
+   "lineno": 23,
+   "outcome": "passed",
+   "keywords": [
+    "test_search_matches_title",
+    "test_task_crud.py",
+    "api",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.00165275001199916,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.0011924580030608922,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 0.0012390420015435666,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/api/test_task_crud.py::test_get_task_by_id_returns_the_task",
+   "lineno": 29,
+   "outcome": "passed",
+   "keywords": [
+    "test_get_task_by_id_returns_the_task",
+    "test_task_crud.py",
+    "api",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.0017360830097459257,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.0013597079960163683,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 0.001453582983231172,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/api/test_task_crud.py::test_get_unknown_task_returns_404",
+   "lineno": 36,
+   "outcome": "passed",
+   "keywords": [
+    "test_get_unknown_task_returns_404",
+    "test_task_crud.py",
+    "api",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.00011454202467575669,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.0013293749943841249,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 6.312498589977622e-05,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/api/test_task_crud.py::test_update_task_changes_only_the_given_fields",
+   "lineno": 42,
+   "outcome": "passed",
+   "keywords": [
+    "test_update_task_changes_only_the_given_fields",
+    "test_task_crud.py",
+    "api",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.0015924580220598727,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.0017370420100633055,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 0.0014209580258466303,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/api/test_task_crud.py::test_update_with_invalid_status_returns_400",
+   "lineno": 55,
+   "outcome": "passed",
+   "keywords": [
+    "test_update_with_invalid_status_returns_400",
+    "test_task_crud.py",
+    "api",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.001797542005078867,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.0014547500177286565,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 0.0013509590062312782,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/api/test_task_crud.py::test_update_unknown_task_returns_404",
+   "lineno": 64,
+   "outcome": "passed",
+   "keywords": [
+    "test_update_unknown_task_returns_404",
+    "test_task_crud.py",
+    "api",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.00010166599531657994,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.0015729170117992908,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 6.712498725391924e-05,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/api/test_task_crud.py::test_delete_task_returns_204_then_404",
+   "lineno": 70,
+   "outcome": "passed",
+   "keywords": [
+    "test_delete_task_returns_204_then_404",
+    "test_task_crud.py",
+    "api",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.00014358299085870385,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.005768249975517392,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 7.620800170116127e-05,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/api/test_task_validation.py::test_create_task_missing_title_returns_400",
+   "lineno": 10,
+   "outcome": "passed",
+   "keywords": [
+    "test_create_task_missing_title_returns_400",
+    "test_task_validation.py",
+    "api",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.000106791005237028,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.0013397089787758887,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 6.075002602301538e-05,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/api/test_task_validation.py::test_create_task_title_too_long_returns_400",
+   "lineno": 16,
+   "outcome": "passed",
+   "keywords": [
+    "test_create_task_title_too_long_returns_400",
+    "test_task_validation.py",
+    "api",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 9.891699301078916e-05,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.0010817500005941838,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 6.062499596737325e-05,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/api/test_task_validation.py::test_create_task_past_due_date_returns_400",
+   "lineno": 22,
+   "outcome": "passed",
+   "keywords": [
+    "test_create_task_past_due_date_returns_400",
+    "test_task_validation.py",
+    "api",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 9.941699681803584e-05,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.0015365839935839176,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 6.19589991401881e-05,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/api/test_task_validation.py::test_create_task_invalid_priority_returns_400",
+   "lineno": 29,
+   "outcome": "passed",
+   "keywords": [
+    "test_create_task_invalid_priority_returns_400",
+    "test_task_validation.py",
+    "api",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.00010079200728796422,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.0013206659932620823,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 6.0291989939287305e-05,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/db/test_schema_constraints.py::test_task_requires_title_not_null",
+   "lineno": 11,
+   "outcome": "passed",
+   "keywords": [
+    "test_task_requires_title_not_null",
+    "test_schema_constraints.py",
+    "db",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.01121987498481758,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.0006276250060182065,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 0.00013749999925494194,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/db/test_schema_constraints.py::test_task_priority_check_constraint",
+   "lineno": 20,
+   "outcome": "passed",
+   "keywords": [
+    "test_task_priority_check_constraint",
+    "test_schema_constraints.py",
+    "db",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.00022087499382905662,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.000208458979614079,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 9.891699301078916e-05,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/db/test_schema_constraints.py::test_task_title_length_check_constraint",
+   "lineno": 29,
+   "outcome": "passed",
+   "keywords": [
+    "test_task_title_length_check_constraint",
+    "test_schema_constraints.py",
+    "db",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.0001718339917715639,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.00028466599178500473,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 9.14999982342124e-05,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/db/test_schema_constraints.py::test_user_email_unique_constraint",
+   "lineno": 39,
+   "outcome": "passed",
+   "keywords": [
+    "test_user_email_unique_constraint",
+    "test_schema_constraints.py",
+    "db",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.0001626659941393882,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.00022645900025963783,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 8.416600758209825e-05,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/db/test_schema_constraints.py::test_task_foreign_key_enforced",
+   "lineno": 54,
+   "outcome": "passed",
+   "keywords": [
+    "test_task_foreign_key_enforced",
+    "test_schema_constraints.py",
+    "db",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.00015937499119900167,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.0001779580197762698,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 8.829199941828847e-05,
+    "outcome": "passed"
+   }
+  },
+  {
+   "nodeid": "tests/db/test_schema_constraints.py::test_task_default_status_is_active",
+   "lineno": 68,
+   "outcome": "passed",
+   "keywords": [
+    "test_task_default_status_is_active",
+    "test_schema_constraints.py",
+    "db",
+    "tests",
+    "d4",
+    ""
+   ],
+   "setup": {
+    "duration": 0.0004832499835174531,
+    "outcome": "passed"
+   },
+   "call": {
+    "duration": 0.0002867919974960387,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "duration": 0.0002686249790713191,
+    "outcome": "passed"
+   }
+  }
+ ]
+}

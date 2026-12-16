@@ -24,19 +24,22 @@
 
 Do **Lab 15 before Lab 14**: it needs GitHub and is easier with the trainer in the room. Lab 14 runs entirely on your machine.
 
-## Start of Day 5: get today's updates (2 minutes)
+## Start of Day 5: take the trainer's version (3 minutes)
 
-Today's files include the two starters for Labs 14 and 15. Pull them into your copy:
+This replaces your local files with the course repository, which has every lab up to Lab 12 solved, plus the two starters for Labs 14 and 15. Your own work is saved first, on a local branch called `backup-day4`. Run the lines one at a time:
 
 ```bash
 cd $COURSE
-git checkout main
-git pull --no-rebase --no-edit -X ours https://github.com/kirtimaan-verity/agentic-copilot-course.git main
-git push origin main
-ls starters/          # expect: lab14  lab15
+git add -A
+git commit -m "My work before Day 5"      # "nothing to commit" is fine
+git branch -f backup-day4
+git fetch https://github.com/kirtimaan-verity/agentic-copilot-course.git main
+git checkout -B main FETCH_HEAD
+npm install
+ls .github/agents starters                # expect 7 agents, and lab14 lab15
 ```
 
-`-X ours` means: where you already have your own version of a file (an agent, `mcp.json`, a doc you generated), **yours is kept**; anything you are missing — for example an agent from a lab you did not finish — is added from the trainer's copy. Reference solutions for Labs 01–09 are in `solutions/`.
+Then reload VS Code (**Developer: Reload Window**). To look at one of your old files, use `git show backup-day4:<path>`.
 
 During the Lab 13 demo, create `docs/orchestration-notes.md` and write three observations: what held, what slipped, and which failure you would refuse to accept in production. Lab 14 starts from them.
 
