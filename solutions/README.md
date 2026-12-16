@@ -17,5 +17,8 @@ Copies of files that normally live in `.github/` or `.vscode/` are kept here in 
 | Lab 09 — test case design agent | [lab09/](lab09/) | The agent; example design notes; 8 reference specs |
 | Labs 10 and 11: test data, self-healing | live files | `.github/agents/test-data.agent.md`, `db/seed-test-data.*`, `.github/agents/selector-medic.agent.md`, `tests/web/pages/TaskFormPage.ts` |
 | Lab 12: test closure agent | [lab12/](lab12/) | Where the live files are; the failing report set and its NO-GO summary |
+| Lab 13: coordinator agent | [lab13/](lab13/) | Where the live files are; example observations |
+| Lab 14: framework-free orchestrator | [lab14/](lab14/) | Where the live files are; how to run the finished `pipeline.py` |
+| Lab 15: merge gate | [lab15/](lab15/) | Where the live files are; example GO and NO-GO verdict files; the expected result of each run |
 
 Every runnable file here passes against the course app.

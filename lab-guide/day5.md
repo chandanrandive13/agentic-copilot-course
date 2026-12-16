@@ -27,7 +27,7 @@ Do **Lab 15 before Lab 14**. Both run on your own machine: you do not need a for
 
 ## Start of Day 5: take the trainer's version (3 minutes)
 
-This replaces your local files with the course repository, which has every lab up to Lab 12 solved, plus the starters and scripts for Labs 14 and 15. Your own work is saved first, on a local backup branch. You can run this block again at any time to get the latest version:
+This replaces your local files with the course repository, which has every lab up to Lab 15 solved, plus the starters for Labs 14 and 15. You can still do Lab 14 yourself: step 1 copies the starter over the solution. Your own work is saved first, on a local backup branch. You can run this block again at any time to get the latest version:
 
 ```bash
 cd ~/agentic-copilot-course
@@ -37,7 +37,7 @@ git branch backup-$(date +%d-%H%M)        # keeps your old files on a backup bra
 git fetch https://github.com/kirtimaan-verity/agentic-copilot-course.git main
 git checkout -B main FETCH_HEAD
 npm install
-ls .github/agents starters                # expect 7 agents, and lab14 lab15
+ls .github/agents starters                # expect 8 agents, and lab14 lab15
 ```
 
 **If the first line says "No such file or directory"**, your course folder has another name or place. Do not rename it (that breaks its Python environment). Make a fresh copy instead; your old folder stays as your backup:
@@ -350,6 +350,7 @@ Your trainer opens two pull requests that use this workflow. Watch for four thin
 
 | What you see | What to do |
 |---|---|
+| `a branch named 'gate-test' already exists` | You did this lab before. `git branch -D gate-test`, then `git checkout -b gate-test` |
 | `You are on main` | `git checkout gate-test`, then run the gate again |
 | `you have changes that are not committed` | `git commit -am "my change"`, then run the gate again |
 | `No .venv folder found` or `The API did not start` | `bash scripts/setup.sh`, then try again |

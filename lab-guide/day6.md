@@ -23,15 +23,24 @@
 
 After Lab 16 and the n8n and Dify sessions there is an hour of catch-up. Finish in this order: **Lab 15, Lab 16, Lab 14**, then commit everything in your copy.
 
-## Start of Day 6: get today's updates (1 minute)
+## Start of Day 6: take the trainer's version (3 minutes)
+
+This replaces your local files with the course repository, which has Labs 01 to 15 solved. Your own work is saved first, on a local backup branch. You can run this block again at any time:
 
 ```bash
 cd ~/agentic-copilot-course
-git checkout main
-git pull --no-rebase --no-edit -X ours https://github.com/kirtimaan-verity/agentic-copilot-course.git main
+git add -A
+git commit -m "My work before Day 6"      # "nothing to commit" is fine
+git branch backup-$(date +%d-%H%M)        # keeps your old files on a backup branch
+git fetch https://github.com/kirtimaan-verity/agentic-copilot-course.git main
+git checkout -B main FETCH_HEAD
+npm install
+ls .github/agents tools                   # expect 8 agents, and a pipeline folder in tools
 ```
 
-`-X ours` means: where you already have your own version of a file (an agent, `mcp.json`, a doc you generated), **yours is kept**; anything you are missing — for example an agent from a lab you did not finish — is added from the trainer's copy. Reference solutions for Labs 01–09 are in `solutions/`.
+Then reload VS Code (**Developer: Reload Window**). Your old files are on the branch whose name starts with `backup-`: run `git branch` to see it.
+
+The solved files are in their real places. [solutions/README.md](../solutions/README.md) lists where each one is. To finish Lab 14 yourself, copy the starter over the solution, as in step 1 of that lab.
 
 ---
 
