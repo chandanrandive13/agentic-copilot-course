@@ -20,20 +20,20 @@
 | Order today | Lab | Title | Minutes |
 |---|---|---|---|
 | 1 | **Lab 13** | Orchestrate the Fleet with a Coordinator Agent (trainer demo; repeat it yourself later) | 20 |
-| 2 | **Lab 15** | Gate a Pull Request with an Agent in CI | 80 |
+| 2 | **Lab 15** | Gate a Merge with an Agent's Verdict (your own machine, then a trainer demo on GitHub) | 80 |
 | 3 | **Lab 14** | Write the Framework-Free Orchestrator (finish at home if needed) | 60 |
 
-Do **Lab 15 before Lab 14**: it needs GitHub and is easier with the trainer in the room. Lab 14 runs entirely on your machine.
+Do **Lab 15 before Lab 14**. Both run on your own machine: you do not need a fork and you do not push anything.
 
 ## Start of Day 5: take the trainer's version (3 minutes)
 
-This replaces your local files with the course repository, which has every lab up to Lab 12 solved, plus the two starters for Labs 14 and 15. Your own work is saved first, on a local branch called `backup-day4`. Run the lines one at a time:
+This replaces your local files with the course repository, which has every lab up to Lab 12 solved, plus the starters and scripts for Labs 14 and 15. Your own work is saved first, on a local backup branch. You can run this block again at any time to get the latest version:
 
 ```bash
 cd ~/agentic-copilot-course
 git add -A
 git commit -m "My work before Day 5"      # "nothing to commit" is fine
-git branch -f backup-day4
+git branch backup-$(date +%d-%H%M)        # keeps your old files on a backup branch
 git fetch https://github.com/kirtimaan-verity/agentic-copilot-course.git main
 git checkout -B main FETCH_HEAD
 npm install
@@ -49,7 +49,7 @@ bash scripts/setup.sh          # last line: Setup complete
 code ~/agentic-copilot-course
 ```
 
-Then reload VS Code (**Developer: Reload Window**). To look at one of your old files, use `git show backup-day4:<path>`.
+Then reload VS Code (**Developer: Reload Window**). Your old files are on the branch whose name starts with `backup-`: run `git branch` to see it.
 
 During the Lab 13 demo, create `docs/orchestration-notes.md` and write three observations: what held, what slipped, and which failure you would refuse to accept in production. Lab 14 starts from them.
 
@@ -157,213 +157,209 @@ One agent coordinating four gets a working pipeline in zero lines of code — an
 
 ---
 
-### Lab 15 — Gate a Pull Request with an Agent in CI
+### Lab 15 — Gate a Merge with an Agent's Verdict
 
-**Objective:** Make the closure agent's verdict a merge gate. The agent runs on your machine and you commit its verdict to the pull request. CI checks that the verdict is fresh and agrees with CI's own test run, waits for a human approval, and blocks the merge unless the verdict is GO.
+**Objective:** Make the closure agent's verdict decide whether code can be merged. You run the whole gate on your own machine: a failing test gives a NO-GO and the merge is blocked, then a fix gives a GO and the merge goes through. Your trainer then shows the same gate enforced by GitHub on a real pull request.
 
-**Duration:** 80 minutes
+**Duration:** 80 minutes: about 55 for your part, then a 25-minute trainer demonstration
 
-**Prerequisites:** Lab 12 complete: `closure-agent.agent.md` committed and pushed to your fork. Copilot CLI signed in (Lab 00). `gh` signed in with the `workflow` scope (step 1 adds it). Actions enabled on your fork (Lab 00). Your fork is public, so branch protection is available. The starter workflow is in your repository at `starters/lab15/agent-gate.yml`. A Slack webhook is optional.
+**Prerequisites:** Today's update done (top of this guide), so that `closure-agent.agent.md` is in `.github/agents/`. Copilot CLI signed in (Lab 00). You do **not** need a fork, and nothing in this lab is pushed to GitHub.
 
-**Tools:** GitHub Actions, Copilot CLI (on your machine), gh
-
-> **Why the agent runs on your machine.** An agent step inside GitHub Actions needs a credential that carries a Copilot entitlement, stored as a repository secret. Whether that is allowed is your organisation's decision, not a line of YAML. This lab therefore splits the run: the agent step is attended, on your machine, and everything after it is unattended in CI. Your trainer demonstrates the fully unattended version in the debrief, and the starter contains it as a commented-out block for the stretch task.
+**Tools:** Git Bash, VS Code, Copilot CLI
 
 ---
 
 #### How the gate works
 
-| Where | What happens |
-|---|---|
-| Your machine | You regenerate the reports, the closure agent writes `gate/gate-summary.md` ending with one line `VERDICT=GO`, `VERDICT=CONDITIONAL` or `VERDICT=NO-GO`, and you commit that file **last** |
-| CI — `test` job | CI runs the test suite itself and uploads its own `reports/` |
-| CI — `closure` job | **Freshness:** fails if any file outside `gate/` changed after the verdict commit. **Evidence:** fails if CI's run has failing tests while the verdict says GO. **Approval:** waits for a `release-gate` reviewer. **Gate:** passes only if the last line is exactly `VERDICT=GO` |
-| GitHub | Branch protection requires the `closure` check, so a failed check blocks the merge |
+Three short scripts do the typing for you:
 
-The freshness and evidence checks are what make a committed verdict trustworthy: you cannot gate today's code with yesterday's verdict, and you cannot type GO over a failing suite.
+| Command | What it does |
+|---|---|
+| `bash scripts/evidence.sh` | Runs the tests and the coverage, and writes the results to `reports/` |
+| `bash scripts/verdict.sh` | Asks your closure agent to read `reports/` and write its verdict to `gate/gate-summary.md` |
+| `bash scripts/merge-gate.sh` | Decides. It merges your branch into your local `main` only if every check passes |
+
+The gate checks five things, in this order:
+
+1. It runs the tests **itself**, so it does not have to believe your reports.
+2. A **person** approves.
+3. The verdict is **fresh**: no code changed after it was written.
+4. The verdict **agrees** with the gate's own test run.
+5. The verdict is exactly `VERDICT=GO`.
+
+The agent only gives an opinion, as text in a file. The gate is what stops the merge.
 
 ---
 
 #### Steps
 
-**1. Add the starter workflow and the approval environment**
+**1. Read the gate, then start a branch** (about 8 minutes)
+
+```bash
+cd ~/agentic-copilot-course
+code scripts/merge-gate.sh
+git checkout main
+git checkout -b gate-test
+```
+
+In `merge-gate.sh`, find the five numbered checks. Which line blocks a verdict that is not GO?
+
+**2. Red run: a failing test must block the merge** (about 20 minutes)
+
+In VS Code open `tests/api/test_health.py`. Find this line:
+
+```python
+    assert resp.status_code == 200, f"Expected 200, got {resp.status_code}: {resp.text}"
+```
+
+Change `== 200` to `== 201` and save the file. Now commit the change, collect the evidence and ask the agent:
+
+```bash
+cd ~/agentic-copilot-course
+git commit -am "test: fail on purpose"
+bash scripts/evidence.sh
+bash scripts/verdict.sh
+```
+
+Expected: `32 of 33 passed, 1 failing`, then the agent's table, then a last line `VERDICT=NO-GO`. (97.0% is just under the 98% threshold, so some runs may say `VERDICT=CONDITIONAL`. That must be blocked too.)
+
+Commit the verdict **last**, then run the gate. When it asks, type `yes`:
+
+```bash
+cd ~/agentic-copilot-course
+git add gate reports
+git commit -m "gate: closure verdict"
+bash scripts/merge-gate.sh
+```
+
+Expected last line: `MERGE BLOCKED: the verdict is NO-GO, not GO.`
+
+**3. Try to cheat** (about 5 minutes)
+
+Open `gate/gate-summary.md` in VS Code, change the last line to `VERDICT=GO` and save. The test is still broken.
+
+```bash
+cd ~/agentic-copilot-course
+git commit -am "gate: a verdict I typed myself"
+bash scripts/merge-gate.sh
+```
+
+Expected: `MERGE BLOCKED: the verdict says GO, but 1 test(s) fail.` The gate ran the tests itself, so a typed verdict does not help.
+
+**4. Green run: fix it, ask again, merge** (about 12 minutes)
+
+In `tests/api/test_health.py` change `== 201` back to `== 200` and save. First run the gate **without** a new verdict:
+
+```bash
+cd ~/agentic-copilot-course
+git commit -am "fix: restore the test"
+bash scripts/merge-gate.sh
+```
+
+Expected: `MERGE BLOCKED: code changed after the verdict.` An old verdict says nothing about new code. Now do it properly:
+
+```bash
+cd ~/agentic-copilot-course
+bash scripts/evidence.sh
+bash scripts/verdict.sh
+git add gate reports
+git commit -m "gate: closure verdict"
+bash scripts/merge-gate.sh
+```
+
+Expected: `33 of 33 passed`, `VERDICT=GO`, and after you type `yes`: `MERGED: gate-test is now in your local main.`
+
+**5. Find the same gate in the GitHub workflow** (about 10 minutes)
+
+Your local gate has one weakness: you could ignore it and type `git merge` yourself. GitHub removes that option. Open the workflow:
 
 ```bash
 cd ~/agentic-copilot-course
 mkdir -p .github/workflows
-gh auth refresh -s workflow          # once: lets you push workflow files; approve in the browser
 cp starters/lab15/agent-gate.yml .github/workflows/agent-gate.yml
-gh api repos/{owner}/{repo}/environments/release-gate -X PUT
+code .github/workflows/agent-gate.yml
 ```
 
-Then in the GitHub UI: **Settings → Environments → release-gate → Required reviewers**, add yourself and save. Or from the terminal:
+Three `TODO` markers are left in the `closure` job. Replace each one (Copilot can help, but read what it writes):
 
-```bash
-cd ~/agentic-copilot-course
-gh api repos/{owner}/{repo}/environments/release-gate -X PUT --input - <<EOF
-{ "reviewers": [ { "type": "User", "id": $(gh api user -q .id) } ] }
-EOF
-```
- This environment is the human-in-the-loop control, enforced by the platform rather than by prompt wording.
-
-Read the starter top to bottom before you change anything. It already contains:
-
-- the trigger `pull_request` (opened, synchronize)
-- the complete `test` job — runs pytest with `--json-report` and c8 into `reports/` (test failures do not stop the job: they are evidence), uploads `reports/`, `timeout-minutes: 15`
-- the first half of the `closure` job — `needs: test`, `timeout-minutes: 5`, checkout of the pull request head with full history, download of CI's `reports/`, and the **freshness** and **evidence** checks
-- the complete `notify` job — posts the summary to Slack via `SLACK_WEBHOOK_URL`, or prints it to the job log if the secret is empty
-- a commented-out **in-CI agent** block (stretch task only)
-
-**2. Complete the closure job**
-
-Find the TODO markers in the `closure` job and add three things:
+| TODO | What to add |
+|---|---|
+| 1 | `environment: release-gate`, under `runs-on:` in the `closure` job |
+| 2 | An `actions/upload-artifact@v4` step that uploads `gate/gate-summary.md` with the name `gate-summary` |
+| 3 | A step that prints the summary and passes only if the last line is exactly `VERDICT=GO` |
 
 ```yaml
-  closure:
-    needs: test
-    runs-on: ubuntu-latest
-    environment: release-gate          # TODO 1: a person approves every run
-    timeout-minutes: 5
-    steps:
-      # ... starter steps: checkout, download reports, freshness, evidence ...
-      - uses: actions/upload-artifact@v4   # TODO 2: notify downloads this by name
+      - uses: actions/upload-artifact@v4
         with:
           name: gate-summary
           path: gate/gate-summary.md
-      - name: Gate on the verdict line     # TODO 3: only the exact line passes
+      - name: Gate on the verdict line
         run: |
           cat gate/gate-summary.md
           tail -n 1 gate/gate-summary.md | tr -d '\r' | grep -qx 'VERDICT=GO'
 ```
 
-`tr -d '\r'` makes the check safe for Windows line endings, and `grep -qx` matches the whole line only, so `VERDICT=CONDITIONAL` and `VERDICT=NO-GO` both fail the job. Whether a CONDITIONAL verdict should ever merge is a team policy decision — and this line is where that policy is written down.
+Then match the two versions:
 
-Read the YAML line by line before committing. CI is exactly where silent drift hurts most. Confirm the `needs:` edges, that the environment is on the `closure` job, that every job has a timeout, and that the `closure` job has no `name:` line (the required-check name must be exactly `closure`).
+| Local gate | In `agent-gate.yml` |
+|---|---|
+| 1. Runs the tests itself | the `test` job, and `needs: test` |
+| 2. You type `yes` | `environment: release-gate`: a named reviewer approves |
+| 3. Fresh | *Check 1* |
+| 4. Agrees with the tests | *Check 2* |
+| 5. Exactly GO | the last step |
+| Merges only on a pass | branch protection on `main` requires the `closure` check |
 
-**3. Bound the blast radius, push, and require the check**
-
-There is no per-run spend cap for the Copilot CLI. Add a header comment to the top of `agent-gate.yml` naming what does bound this gate, for example:
-
-```yaml
-# Bounds of this gate:
-# - The closure agent runs on a developer machine with --allow-tool read only.
-# - CI verifies the verdict is fresh and agrees with CI's own test results.
-# - Every closure run needs a release-gate reviewer; every job has timeout-minutes.
-# - Model use is governed by the organisation's Copilot policy.
-```
-
-It is a new file, so `git commit -a` will not pick it up:
+Save it and commit it to your copy. Do not push:
 
 ```bash
 cd ~/agentic-copilot-course
 git add .github/workflows/agent-gate.yml
 git commit -m "ci: agent merge gate"
-git push origin main
 ```
 
-Protect `main` and require the `closure` check — via **Settings → Branches**, or:
+**6. Watch it on GitHub** (trainer demonstration, about 25 minutes)
 
-```bash
-cd ~/agentic-copilot-course
-gh api repos/{owner}/{repo}/branches/main/protection -X PUT --input - <<'EOF'
-{
-  "required_status_checks": { "strict": true, "contexts": ["closure"] },
-  "enforce_admins": true,
-  "required_pull_request_reviews": { "required_approving_review_count": 0 },
-  "restrictions": null
-}
-EOF
-```
+Your trainer opens two pull requests that use this workflow. Watch for four things:
 
-`enforce_admins` is `true` because you own this repository: without it, an owner can merge past a failing gate, and the block in step 4 would not hold. If `closure` is not offered in the UI list yet, that is normal until the workflow has run once.
-
-**4. Red run — a failing test, a NO-GO verdict, a blocked merge**
-
-```bash
-cd ~/agentic-copilot-course
-git checkout -b gate-test
-# re-break the same API test you broke in Lab 12, then commit the code change:
-git commit -am "test: deliberately failing test to exercise the gate"
-
-# fresh evidence, exactly as in Lab 12 (the API must be running: node api/server.js &)
-python -m pytest tests/ --json-report --json-report-file=reports/pytest-report.json -q
-npx c8 --reporter=json-summary --report-dir=reports/coverage npm test --silent 2>/dev/null || true
-
-# the closure agent writes the verdict
-mkdir -p gate
-copilot -p "Evaluate reports/ against your exit criteria and print the verdict block. End with one final line: VERDICT=GO, VERDICT=CONDITIONAL or VERDICT=NO-GO" \
-  --agent closure-agent --allow-tool read --trust-folder | sed '/^VERDICT=/q' > gate/gate-summary.md
-tail -n 1 gate/gate-summary.md      # expect: VERDICT=NO-GO
-
-# commit the verdict LAST
-git add gate/gate-summary.md
-git commit -m "gate: closure verdict"
-git push -u origin gate-test
-gh pr create --fill
-```
-
-The flags matter: `--allow-tool read` lets the agent read files without asking (a `-p` run cannot ask, so anything not allowed is refused), and `--trust-folder` trusts this repository for this one run so its custom agents load. `sed '/^VERDICT=/q'` keeps everything up to and including the verdict line and drops what follows, such as usage statistics, which would otherwise end the file and fail the gate. Keep the prompt on one line, as here: the `\` only continues the command.
-
-Watch the whole oversight story on one screen: `test` completes → `closure` **waits for your environment approval** → you approve → the freshness and evidence checks pass → the gate fails on `VERDICT=NO-GO` → branch protection blocks the merge → the summary lands in Slack or the job log.
-
-Open the `gate-summary` artifact and confirm the verdict names the failing test as the blocking criterion.
-
-**5. Green run — fix, re-judge, merge**
-
-```bash
-cd ~/agentic-copilot-course
-# restore the test, then:
-git commit -am "fix: restore the test"
-python -m pytest tests/ --json-report --json-report-file=reports/pytest-report.json -q
-npx c8 --reporter=json-summary --report-dir=reports/coverage npm test --silent 2>/dev/null || true
-copilot -p "Evaluate reports/ against your exit criteria and print the verdict block. End with one final line: VERDICT=GO, VERDICT=CONDITIONAL or VERDICT=NO-GO" \
-  --agent closure-agent --allow-tool read --trust-folder | sed '/^VERDICT=/q' > gate/gate-summary.md
-tail -n 1 gate/gate-summary.md      # expect: VERDICT=GO
-git add gate/gate-summary.md && git commit -m "gate: closure verdict" && git push
-# approve release-gate on the run; expect: closure passes -> merge unblocked
-gh pr merge --squash --delete-branch
-```
-
-Note what just happened: the agent file you wrote in a chat window produced the verdict that gated a real merge, unchanged — and CI verified the claim before enforcing it.
+- the `closure` job **waits** until a person approves it
+- on the red pull request the check fails and the **merge button is blocked**, even for the owner
+- on the green pull request the check passes and the merge is allowed
+- every step is **recorded** against a commit and a person
 
 ---
 
 #### Stretch (fast finishers)
 
-- **Try to cheat.** On a new branch, break a test but set the last line of `gate/gate-summary.md` to `VERDICT=GO` by hand, commit, push and open a PR. The evidence check must fail the job. Then change a source file *after* a genuine GO verdict: the freshness check must fail.
-- **Fully unattended.** Only if your organisation allows a fine-grained personal access token with the Copilot Requests permission and you may add repository secrets: store the token as a secret, uncomment the in-CI agent block in the starter, and remove the committed verdict from the flow. Note which of the five unattended-run questions (trigger, credentials, run limit, approval, run record) this needed.
-- **Notify.** Add a Slack webhook as `SLACK_WEBHOOK_URL` and see the summary posted.
+- Go round the gate on purpose: on a new branch, break a test, commit it, then run `git checkout main` and `git merge <branch>`. Nothing stops you. Write down what would have stopped you on GitHub. To undo the merge: `git reset --hard ORIG_HEAD`.
+- Add `docs/defects.md` with one open P1 defect, run `evidence.sh` and `verdict.sh`, and check that the verdict changes for that reason.
+- Read the commented-out block in `agent-gate.yml` that runs the agent inside GitHub Actions. What does it need that your local run does not?
 
 ---
 
 #### Validation Checklist
 
-- [ ] `agent-gate.yml` has `test` → `closure` → `notify` with `needs:` edges, timeouts on every job, and `closure` on the `release-gate` environment
-- [ ] `gate/gate-summary.md` was written by `closure-agent.agent.md` and ends with a `VERDICT=` line
-- [ ] The verdict was the last commit, so the freshness check passed
-- [ ] The NO-GO run failed the `closure` check and branch protection blocked the merge
-- [ ] The GO run passed after your approval and the PR merged
-- [ ] A header comment in the workflow names the bounds of the gate
+- [ ] The red run ended with `MERGE BLOCKED: the verdict is NO-GO, not GO.` (or CONDITIONAL)
+- [ ] The typed `VERDICT=GO` was blocked
+- [ ] The old verdict was blocked after you fixed the test
+- [ ] The green run ended with `MERGED`
+- [ ] Your `agent-gate.yml` has no `TODO` left in the `closure` job
+- [ ] You can say what GitHub enforces that your local gate cannot
 
 #### Troubleshooting
 
-| Symptom | Fix |
+| What you see | What to do |
 |---|---|
-| `closure` never asks for approval | `environment: release-gate` missing, or no required reviewer set |
-| Freshness check fails: code changed after the verdict | Re-run the agent and commit `gate/gate-summary.md` last, then push |
-| Evidence check fails on a GO verdict | You ran the agent on old reports — regenerate `reports/` first |
-| Gate fails although the summary says GO | The last line is not exactly `VERDICT=GO` — re-run with the full prompt, no text after that line |
-| `closure` not offered as a required check | Let the workflow run once; keep the job id `closure` with no `name:` |
-| `copilot: agent not found` | Run from the repository root; `closure-agent.agent.md` must be in `.github/agents/` |
-| `copilot` reports an unknown option | Run `copilot --help` and check the spelling of `--allow-tool` and `--trust-folder` on your version; if `--trust-folder` is missing, drop it and answer the trust prompt once by running `copilot` interactively in the repository |
-| `gate/gate-summary.md` is empty | `sed` found no line starting `VERDICT=`: run the `copilot` command without `\| sed ...` to see the answer, and tighten the prompt |
-| Pushing the workflow is refused | Run `gh auth refresh -s workflow`, then push again |
-| No workflow run appears on the pull request | Open the **Actions** tab of your fork and enable workflows, then push again |
-| `gh api .../environments` or `.../protection` returns 404 | `gh` is pointing at the trainer's repository: `gh repo set-default <your-username>/agentic-copilot-course` |
+| `You are on main` | `git checkout gate-test`, then run the gate again |
+| `you have changes that are not committed` | `git commit -am "my change"`, then run the gate again |
+| `No .venv folder found` or `The API did not start` | `bash scripts/setup.sh`, then try again |
+| `The copilot command was not found`, or the agent did not finish with a VERDICT line | Use Copilot Chat instead: select **closure-agent** and ask: *Evaluate reports/ against your exit criteria and write the verdict block to gate/gate-summary.md. The last line of the file must be exactly VERDICT=GO, VERDICT=CONDITIONAL or VERDICT=NO-GO.* Then carry on with `git add gate reports` |
+| The verdict does not match the tests | Run `bash scripts/evidence.sh` again first: the agent read old reports |
+| `nothing to commit` after `git commit -am` | The file is not saved. Press `Ctrl+S` in VS Code and commit again |
 
 #### Lab Summary
 
-CI is the production orchestrator: `needs:` gives deterministic edges, environments give real human approval, branch protection is the enforcement, and the audit trail comes free. The agent's verdict is evidence in the pull request; CI verifies it is fresh and consistent with its own test run before enforcing it. Running the agent itself inside CI adds one thing — a Copilot credential in CI — which is a policy decision for your organisation, not a YAML change.
+The agent gave an opinion and the gate enforced it. Three rules made a text file trustworthy: the gate runs the tests itself, an old verdict does not count, and only an exact GO passes. GitHub adds what a script on your laptop cannot: nobody can skip it, a named person approves, and there is a permanent record.
 
 ---
 
@@ -408,7 +404,7 @@ And five `# TODO` markers — the part you write:
 
 ```bash
 cd ~/agentic-copilot-course
-source .venv/bin/activate          # Windows Git Bash: source .venv/Scripts/activate
+source .venv/Scripts/activate
 pip install mcp
 mkdir -p tools/pipeline
 cp starters/lab14/pipeline.py tools/pipeline/pipeline.py

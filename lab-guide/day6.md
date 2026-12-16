@@ -21,7 +21,7 @@
 |---|---|---|
 | **Lab 16** | Run an Autonomous Exploratory Session | 45 |
 
-After Lab 16 and the n8n and Dify sessions there is an hour of catch-up. Finish in this order: **Lab 15, Lab 16, Lab 14**, then commit and push everything to your fork. Your fork is what you take home.
+After Lab 16 and the n8n and Dify sessions there is an hour of catch-up. Finish in this order: **Lab 15, Lab 16, Lab 14**, then commit everything in your copy.
 
 ## Start of Day 6: get today's updates (1 minute)
 
@@ -29,7 +29,6 @@ After Lab 16 and the n8n and Dify sessions there is an hour of catch-up. Finish 
 cd ~/agentic-copilot-course
 git checkout main
 git pull --no-rebase --no-edit -X ours https://github.com/kirtimaan-verity/agentic-copilot-course.git main
-git push origin main
 ```
 
 `-X ours` means: where you already have your own version of a file (an agent, `mcp.json`, a doc you generated), **yours is kept**; anything you are missing — for example an agent from a lab you did not finish — is added from the trainer's copy. Reference solutions for Labs 01–09 are in `solutions/`.
