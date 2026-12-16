@@ -23,7 +23,8 @@ RAW=$(copilot -p "$PROMPT" "${ARGS[@]}" </dev/null 2>&1)
 
 mkdir -p gate
 # Keep everything up to the verdict line, and drop what follows (usage statistics).
-printf '%s\n' "$RAW" | tr -d '\r' \
+# The first line records when, and for which commit, so every verdict is a new change in git.
+{ echo "Verdict written $(date '+%Y-%m-%d %H:%M:%S') for commit $(git rev-parse --short HEAD)"; echo; printf '%s\n' "$RAW"; } | tr -d '\r' \
   | sed -E 's/^[[:space:]*`]*(VERDICT=(GO|CONDITIONAL|NO-GO))[[:space:]*`]*$/\1/' \
   | sed '/^VERDICT=/q' > gate/gate-summary.md
 
