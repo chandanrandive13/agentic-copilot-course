@@ -14,8 +14,8 @@
 > (installed with Git for Windows); they work as written, with one difference —
 > activating the Python virtual environment is `source .venv/Scripts/activate`
 > on Windows instead of `source .venv/bin/activate` (macOS/Linux).
-> Abbreviation used throughout: **`$COURSE`** = the course repository on your machine,
-> `~/copilot-agents-course` (set in Lab 00, step 8).
+> The course folder is **`~/agentic-copilot-course`** on every machine. If a command says a file
+> or folder is not found, run `cd ~/agentic-copilot-course` first, then try it again.
 
 | Lab | Title | Minutes |
 |---|---|---|
@@ -96,21 +96,21 @@ account.
 **4. Get your fork onto the VM.** Check whether the VM already has a copy:
 
 ```bash
-ls ~/copilot-agents-course
+ls ~/agentic-copilot-course
 ```
 
 If it lists files (`api`, `tests`, `scripts` …), point that copy at your fork:
 
 ```bash
-cd ~/copilot-agents-course
+cd ~/agentic-copilot-course
 git remote set-url origin https://github.com/<your-username>/agentic-copilot-course.git
 ```
 
 If it says *No such file or directory*, clone your fork:
 
 ```bash
-gh repo clone <your-username>/agentic-copilot-course ~/copilot-agents-course
-cd ~/copilot-agents-course
+gh repo clone <your-username>/agentic-copilot-course ~/agentic-copilot-course
+cd ~/agentic-copilot-course
 ```
 
 Either way, finish with:
@@ -138,7 +138,7 @@ it, so you can start them while the trainer helps.
 **6. Open the repository in VS Code.**
 
 ```bash
-code ~/copilot-agents-course
+code ~/agentic-copilot-course
 ```
 
 Then, from the Command Palette (`Ctrl+Shift+P`):
@@ -149,12 +149,6 @@ Then, from the Command Palette (`Ctrl+Shift+P`):
 **7. Check Actions on your fork.** GitHub can leave workflows off on a new fork. Open your
 fork's **Actions** tab; if it shows a button to enable workflows, click it. Lab 15 needs
 Actions running.
-
-**8. Set `$COURSE`** in every new terminal, or add it to `~/.bashrc`:
-
-```bash
-echo 'export COURSE=~/copilot-agents-course' >> ~/.bashrc && source ~/.bashrc
-```
 
 #### Validation Checklist
 
@@ -239,7 +233,7 @@ Copy the generated code into the file. Chat gives you the most control because y
 The API tests call the running API, so start it first in a second terminal and leave it running:
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 npm run start:api      # expect: Task Manager API listening on http://localhost:3001
 ```
 
@@ -308,8 +302,8 @@ Four surfaces, one task, four different amounts of control and autonomy. Agent m
 Copilot reads `.github/copilot-instructions.md` automatically on every request in this repository. Create it:
 
 ```bash
-mkdir -p $COURSE/.github
-code $COURSE/.github/copilot-instructions.md
+mkdir -p ~/agentic-copilot-course/.github
+code ~/agentic-copilot-course/.github/copilot-instructions.md
 ```
 
 Write rules that are specific and checkable. Vague rules ("write good tests") change nothing; the rules below do:
@@ -341,8 +335,8 @@ Write rules that are specific and checkable. Vague rules ("write good tests") ch
 Files in `.github/instructions/` apply only to paths matching their `applyTo` glob, and combine with the repository-wide file. Create the Python one:
 
 ```bash
-mkdir -p $COURSE/.github/instructions
-code $COURSE/.github/instructions/python-tests.instructions.md
+mkdir -p ~/agentic-copilot-course/.github/instructions
+code ~/agentic-copilot-course/.github/instructions/python-tests.instructions.md
 ```
 
 Add the following:
@@ -368,7 +362,7 @@ applyTo: "tests/api/**,tests/db/**"
 Now the TypeScript equivalent:
 
 ```bash
-code $COURSE/.github/instructions/typescript-tests.instructions.md
+code ~/agentic-copilot-course/.github/instructions/typescript-tests.instructions.md
 ```
 
 Add the following:
@@ -402,7 +396,7 @@ If a rule is ignored, it is almost always too vague. Rewrite it so a reviewer co
 **4. Commit**
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 git add .github/copilot-instructions.md .github/instructions/
 git commit -m "feat: repository and path-specific Copilot instructions"
 ```
@@ -444,8 +438,8 @@ Instructions apply to every request automatically. A prompt file is invoked deli
 **2. Write the review prompt**
 
 ```bash
-mkdir -p $COURSE/.github/prompts
-code $COURSE/.github/prompts/review-tests.prompt.md
+mkdir -p ~/agentic-copilot-course/.github/prompts
+code ~/agentic-copilot-course/.github/prompts/review-tests.prompt.md
 ```
 
 The file name must end in `.prompt.md`: that is what makes VS Code offer it as the slash command `/review-tests`. Add the following:
@@ -492,7 +486,7 @@ The value of a prompt file is consistency. Run the same prompt on `tests/api/tes
 Write one more prompt file, also named `<task>.prompt.md`, for a task you actually repeat at work — CI failure triage, test data generation, or flaky test analysis. Keep the same discipline: named sections, required output shape, and an instruction about what to do when there is nothing to report.
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 git add .github/prompts/
 git commit -m "feat: reusable prompt files for test review"
 ```
@@ -543,7 +537,7 @@ The CLI is the same Copilot with a different front end. It matters for this cour
 Ask it to explain a real failure rather than a toy question. Point the health test at a port where nothing is listening, so it fails the way a test fails when the service is down, and hand the failure to Copilot:
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 source .venv/Scripts/activate        # macOS/Linux: source .venv/bin/activate
 mkdir -p reports
 API_BASE_URL=http://localhost:3999 python -m pytest tests/api/test_health.py -q 2>&1 | tail -30 > reports/failure.txt
@@ -561,7 +555,7 @@ Open `https://github.com/settings/copilot` and find **Suggestions matching publi
 Content exclusion is configured in GitHub settings (Repository → Settings → Copilot → Content exclusion) and requires a Copilot Business or Enterprise plan. Copilot does **not** read an exclusion file from the repository. What the repository should hold is the team's source-controlled record of what must be excluded, so the setting can be audited and rebuilt:
 
 ```bash
-code $COURSE/.github/copilot-config.yml
+code ~/agentic-copilot-course/.github/copilot-config.yml
 ```
 
 Add the following:
@@ -585,7 +579,7 @@ exclude:
 Add a short section to your instructions file naming what Copilot may and may not be used for in your organisation, and who reviews agent-generated changes. You will grant real tool access starting tomorrow; this is the moment to decide the policy, not after.
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 git add .github/copilot-config.yml .github/copilot-instructions.md
 git commit -m "docs: content exclusion record and Copilot usage policy"
 ```

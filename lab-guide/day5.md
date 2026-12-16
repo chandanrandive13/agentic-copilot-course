@@ -14,7 +14,8 @@
 > (installed with Git for Windows); they work as written, with one difference —
 > activating the Python virtual environment is `source .venv/Scripts/activate`
 > on Windows instead of `source .venv/bin/activate` (macOS/Linux).
-> Abbreviation used throughout: **`$COURSE`** = the course repository on your machine.
+> The course folder is **`~/agentic-copilot-course`** on every machine. If a command says a file
+> or folder is not found, run `cd ~/agentic-copilot-course` first, then try it again.
 
 | Order today | Lab | Title | Minutes |
 |---|---|---|---|
@@ -29,7 +30,7 @@ Do **Lab 15 before Lab 14**: it needs GitHub and is easier with the trainer in t
 This replaces your local files with the course repository, which has every lab up to Lab 12 solved, plus the two starters for Labs 14 and 15. Your own work is saved first, on a local branch called `backup-day4`. Run the lines one at a time:
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 git add -A
 git commit -m "My work before Day 5"      # "nothing to commit" is fine
 git branch -f backup-day4
@@ -37,6 +38,15 @@ git fetch https://github.com/kirtimaan-verity/agentic-copilot-course.git main
 git checkout -B main FETCH_HEAD
 npm install
 ls .github/agents starters                # expect 7 agents, and lab14 lab15
+```
+
+**If the first line says "No such file or directory"**, your course folder has another name or place. Do not rename it (that breaks its Python environment). Make a fresh copy instead; your old folder stays as your backup:
+
+```bash
+git clone https://github.com/kirtimaan-verity/agentic-copilot-course.git ~/agentic-copilot-course
+cd ~/agentic-copilot-course
+bash scripts/setup.sh          # last line: Setup complete
+code ~/agentic-copilot-course
 ```
 
 Then reload VS Code (**Developer: Reload Window**). To look at one of your old files, use `git show backup-day4:<path>`.
@@ -62,7 +72,7 @@ During the Lab 13 demo, create `docs/orchestration-notes.md` and write three obs
 **1. Write the orchestrator**
 
 ```bash
-code $COURSE/.github/agents/stlc-orchestrator.agent.md
+code ~/agentic-copilot-course/.github/agents/stlc-orchestrator.agent.md
 ```
 
 Add the following:
@@ -125,7 +135,7 @@ Run the resume test twice more and watch for any of these:
 Record three observations in `docs/orchestration-notes.md`: what held, what slipped, and which failure you would refuse to accept in production. These are not bugs to apologise for — they are the requirements list for Lab 14.
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 git add .github/agents/stlc-orchestrator.agent.md pipeline_state.json docs/orchestration-notes.md
 git commit -m "feat: declarative STLC orchestrator with state file and approval gates"
 ```
@@ -179,7 +189,7 @@ The freshness and evidence checks are what make a committed verdict trustworthy:
 **1. Add the starter workflow and the approval environment**
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 mkdir -p .github/workflows
 gh auth refresh -s workflow          # once: lets you push workflow files; approve in the browser
 cp starters/lab15/agent-gate.yml .github/workflows/agent-gate.yml
@@ -189,6 +199,7 @@ gh api repos/{owner}/{repo}/environments/release-gate -X PUT
 Then in the GitHub UI: **Settings → Environments → release-gate → Required reviewers**, add yourself and save. Or from the terminal:
 
 ```bash
+cd ~/agentic-copilot-course
 gh api repos/{owner}/{repo}/environments/release-gate -X PUT --input - <<EOF
 { "reviewers": [ { "type": "User", "id": $(gh api user -q .id) } ] }
 EOF
@@ -244,6 +255,7 @@ There is no per-run spend cap for the Copilot CLI. Add a header comment to the t
 It is a new file, so `git commit -a` will not pick it up:
 
 ```bash
+cd ~/agentic-copilot-course
 git add .github/workflows/agent-gate.yml
 git commit -m "ci: agent merge gate"
 git push origin main
@@ -252,6 +264,7 @@ git push origin main
 Protect `main` and require the `closure` check — via **Settings → Branches**, or:
 
 ```bash
+cd ~/agentic-copilot-course
 gh api repos/{owner}/{repo}/branches/main/protection -X PUT --input - <<'EOF'
 {
   "required_status_checks": { "strict": true, "contexts": ["closure"] },
@@ -267,6 +280,7 @@ EOF
 **4. Red run — a failing test, a NO-GO verdict, a blocked merge**
 
 ```bash
+cd ~/agentic-copilot-course
 git checkout -b gate-test
 # re-break the same API test you broke in Lab 12, then commit the code change:
 git commit -am "test: deliberately failing test to exercise the gate"
@@ -297,6 +311,7 @@ Open the `gate-summary` artifact and confirm the verdict names the failing test 
 **5. Green run — fix, re-judge, merge**
 
 ```bash
+cd ~/agentic-copilot-course
 # restore the test, then:
 git commit -am "fix: restore the test"
 python -m pytest tests/ --json-report --json-report-file=reports/pytest-report.json -q
@@ -392,7 +407,7 @@ And five `# TODO` markers — the part you write:
 **1. Set up and prove the plumbing**
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 source .venv/bin/activate          # Windows Git Bash: source .venv/Scripts/activate
 pip install mcp
 mkdir -p tools/pipeline
@@ -426,6 +441,7 @@ Now read every line it wrote. If you cannot explain a line, delete it or ask wha
 **3. Run it**
 
 ```bash
+cd ~/agentic-copilot-course/tools/pipeline
 python pipeline.py run
 ```
 
@@ -434,6 +450,7 @@ Expected: steps in order, the state file updating after each transition, `design
 **4. Kill and resume — now with a guarantee**
 
 ```bash
+cd ~/agentic-copilot-course/tools/pipeline
 python pipeline.py run      # press Ctrl+C during the design step
 python pipeline.py status
 python pipeline.py resume
@@ -446,13 +463,14 @@ Expected: `status` shows `analyse` and `plan` done, and `resume` skips them **ev
 Rename one MCP server script temporarily (for example `tools/mcp-local/server.js` → `server.js.bak`) and `resume`. Expected: three attempts at 1s, 2s and 4s in the log, then `failed` and a non-zero exit:
 
 ```bash
+cd ~/agentic-copilot-course/tools/pipeline
 python pipeline.py resume; echo "exit code: $?"     # expect a non-zero exit code
 ```
 
 Restore the server, resume to completion, and commit:
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 git add tools/pipeline/ docs/pipeline/ docs/orchestration-notes.md pipeline_state.json
 git commit -m "feat: framework-free pipeline.py with checkpoint/resume, retries and HITL"
 ```

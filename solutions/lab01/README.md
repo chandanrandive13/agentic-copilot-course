@@ -10,7 +10,7 @@ Copilot's output differs from run to run, so there is no single right answer. Th
 Both files are named so the normal test run ignores them. They pass against the course app. To run one, copy it into the suite under a test name, run it, then delete the copy:
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 cp solutions/lab01/ref_task_creation_api.py tests/api/test_lab01_ref.py
 python -m pytest tests/api/test_lab01_ref.py -q          # the API must be running: npm run start:api
 rm tests/api/test_lab01_ref.py

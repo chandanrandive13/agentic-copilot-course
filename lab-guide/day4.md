@@ -14,7 +14,8 @@
 > (installed with Git for Windows); they work as written, with one difference —
 > activating the Python virtual environment is `source .venv/Scripts/activate`
 > on Windows instead of `source .venv/bin/activate` (macOS/Linux).
-> Abbreviation used throughout: **`$COURSE`** = the course repository on your machine.
+> The course folder is **`~/agentic-copilot-course`** on every machine. If a command says a file
+> or folder is not found, run `cd ~/agentic-copilot-course` first, then try it again.
 
 | Lab | Title | Minutes |
 |---|---|---|
@@ -27,7 +28,7 @@
 Today's files include the read-only database server for Lab 10, and every file Labs 01–09 should have left in your repository (the Day 3 agents, `.vscode/mcp.json`, the Day 3 docs). Pull them into your copy:
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 git checkout main
 git pull --no-rebase --no-edit -X ours https://github.com/kirtimaan-verity/agentic-copilot-course.git main
 git push origin main
@@ -73,7 +74,7 @@ Now test the guardrail before you trust it. In agent mode, ask the agent to run 
 **2. Write the agent**
 
 ```bash
-code $COURSE/.github/agents/test-data.agent.md
+code ~/agentic-copilot-course/.github/agents/test-data.agent.md
 ```
 
 Add the following:
@@ -116,8 +117,8 @@ Generate the 1,000-row dataset and seed script for tasks and users, then stop fo
 Review `db/seed-test-data.sql` before approving. Spot-check the privacy rule:
 
 ```bash
-grep -c "@example.test" $COURSE/db/seed-test-data.sql
-grep -iE "@(gmail|yahoo|hotmail|outlook)" $COURSE/db/seed-test-data.sql   # must return nothing
+grep -c "@example.test" ~/agentic-copilot-course/db/seed-test-data.sql
+grep -iE "@(gmail|yahoo|hotmail|outlook)" ~/agentic-copilot-course/db/seed-test-data.sql   # must return nothing
 ```
 
 Ask Copilot Chat:
@@ -131,7 +132,7 @@ Expected: it runs the script through the terminal, then issues SELECT validation
 Commit this clean state now, before you break anything in step 4:
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 git add .vscode/mcp.json .github/agents/test-data.agent.md db/seed-test-data.*
 git commit -m "feat: read-only DB MCP server and test-data agent"
 ```
@@ -147,7 +148,7 @@ I edited the seed file. Re-run seeding and validation and tell me what you find.
 Expected: the duplicate key is caught and the colliding rows named. Then restore the committed file and confirm a clean run:
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 git checkout -- db/seed-test-data.sql
 bash db/seed-test-data.sh        # re-seeds cleanly: the SQL clears the tables first
 ```
@@ -201,7 +202,7 @@ Add the Playwright MCP server to `.vscode/mcp.json`, next to the others:
 The agent opens the running app in that browser, so start the API and the web app in a second Git Bash terminal and leave them running:
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 npm run start:api & npm run dev
 # expect: Task Manager API listening on http://localhost:3001, and the web app on http://localhost:3000
 ```
@@ -211,7 +212,7 @@ The agent creates the branch and the pull request with `gh` in the terminal; you
 **2. Break a selector**
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 git checkout -b selector-drift
 code web-app/src/components/TaskForm.jsx
 ```
@@ -227,7 +228,7 @@ Expected: a locator timeout. This is UI drift breaking automation — the single
 **3. Write the agent**
 
 ```bash
-code $COURSE/.github/agents/selector-medic.agent.md
+code ~/agentic-copilot-course/.github/agents/selector-medic.agent.md
 ```
 
 Add the following:
@@ -346,7 +347,7 @@ From single agents to a pipeline: evidence-based verdicts, two styles of orchest
 Deliberately break one API test's expected status code, then generate reports:
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 source .venv/bin/activate      # Windows Git Bash: source .venv/Scripts/activate
 node api/server.js &             # the API tests need the API running (skip if it already is)
 python -m pytest tests/ --json-report --json-report-file=reports/pytest-report.json -q
@@ -359,7 +360,7 @@ ls reports/ reports/coverage/
 **2. Write the agent**
 
 ```bash
-code $COURSE/.github/agents/closure-agent.agent.md
+code ~/agentic-copilot-course/.github/agents/closure-agent.agent.md
 ```
 
 Add the following:
@@ -413,7 +414,7 @@ Restore the broken test, regenerate both reports, and re-run the agent. Expected
 Keep both report sets. You need the failing pair again in Lab 15.
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 git add .github/agents/closure-agent.agent.md docs/test-summary-* reports/
 git commit -m "feat: closure agent with exit-criteria rubric"
 ```

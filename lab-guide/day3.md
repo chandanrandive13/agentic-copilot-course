@@ -14,7 +14,8 @@
 > (installed with Git for Windows); they work as written, with one difference —
 > activating the Python virtual environment is `source .venv/Scripts/activate`
 > on Windows instead of `source .venv/bin/activate` (macOS/Linux).
-> Abbreviation used throughout: **`$COURSE`** = the course repository on your machine.
+> The course folder is **`~/agentic-copilot-course`** on every machine. If a command says a file
+> or folder is not found, run `cd ~/agentic-copilot-course` first, then try it again.
 
 | Lab | Title | Minutes |
 |---|---|---|
@@ -55,7 +56,7 @@ The agentic track starts here. You build a throwaway agent to learn the loop, co
 The trainer's repository has new files for today: the two MCP servers for Lab 06 and today's lab guide. Pull them into your copy, push them to your fork, and install the one new package:
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 git pull --no-rebase --no-edit https://github.com/kirtimaan-verity/agentic-copilot-course.git main
 git push origin main
 npm install
@@ -67,8 +68,8 @@ A custom agent is one markdown file in `.github/agents/` with two halves: **fron
 **2. Write the agent**
 
 ```bash
-mkdir -p $COURSE/.github/agents
-code $COURSE/.github/agents/hello-reviewer.agent.md
+mkdir -p ~/agentic-copilot-course/.github/agents
+code ~/agentic-copilot-course/.github/agents/hello-reviewer.agent.md
 ```
 
 Add the following:
@@ -116,7 +117,7 @@ This is the point of the lab. Add a fourth rule to the body:
 Reload, re-run the same prompt, and compare. The agent now checks four rules. You changed behaviour by editing prose — no code, no redeploy.
 
 ```bash
-cd $COURSE && git diff .github/agents/hello-reviewer.agent.md
+cd ~/agentic-copilot-course && git diff .github/agents/hello-reviewer.agent.md
 ```
 
 Look at that diff. A one-line, reviewable change to how an automated reviewer behaves is the governance story for the whole course.
@@ -132,7 +133,7 @@ Just fix the problems you found and save the file.
 Expected: it cannot — it holds no edit tool. Confirm the refusal, and remember the shape: capability is granted in the frontmatter, policy is stated in the body, and the frontmatter is the one that is actually enforced.
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 git add .github/agents/hello-reviewer.agent.md
 git commit -m "feat: hello-reviewer agent"
 ```
@@ -184,7 +185,7 @@ An agent can read the repository on its own. Anything else — a ticket system, 
 Both servers are already in your repository (Lab 05, step 1). Open them and find each tool:
 
 ```bash
-code $COURSE/tools/mcp-jira-mock/server.js $COURSE/tools/mcp-local/server.js
+code ~/agentic-copilot-course/tools/mcp-jira-mock/server.js ~/agentic-copilot-course/tools/mcp-local/server.js
 ```
 
 | Server | File | Tools | Data |
@@ -197,20 +198,20 @@ Each tool is a name, a description and a function. That is all an MCP server is.
 **3. Start each server once from the command line**
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 node tools/mcp-jira-mock/server.js
 # expect on stderr: [jira-mock] jira-mock MCP server running   (Ctrl+C to stop)
 node tools/mcp-local/server.js
 # expect on stderr: [course-data] course-data MCP server running   (Ctrl+C to stop)
 ```
 
-If either fails with `Cannot find module '@modelcontextprotocol/sdk'`, run `npm install` in `$COURSE` and try again.
+If either fails with `Cannot find module '@modelcontextprotocol/sdk'`, run `npm install` in `~/agentic-copilot-course` and try again.
 
 **4. Register both servers**
 
 ```bash
-mkdir -p $COURSE/.vscode
-code $COURSE/.vscode/mcp.json
+mkdir -p ~/agentic-copilot-course/.vscode
+code ~/agentic-copilot-course/.vscode/mcp.json
 ```
 
 ```json
@@ -241,7 +242,7 @@ Using the jira-mock tools, fetch epic CAC-101 and list its acceptance criteria v
 You should see the tool call happen in the panel and get six criteria back, two of them obviously vague. Every remaining lab in this course depends on this step working — if the tools are not visible, fix it now rather than moving on.
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 git add .vscode/mcp.json
 git commit -m "feat: register the jira-mock and course-data MCP servers"
 ```
@@ -286,7 +287,7 @@ Two servers, six tools, one config file. MCP is deliberately unremarkable: a nam
 **1. Write the agent**
 
 ```bash
-code $COURSE/.github/agents/requirements-analyst.agent.md
+code ~/agentic-copilot-course/.github/agents/requirements-analyst.agent.md
 ```
 
 Add the following:
@@ -332,7 +333,7 @@ Run the same prompt a second time. Both flags must appear again. An agent that o
 **4. Commit**
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 git add .github/agents/requirements-analyst.agent.md docs/
 git commit -m "feat: requirements-analyst agent"
 ```
@@ -388,7 +389,7 @@ Four more agents. Each is the same pattern in a different shape: planning under 
 **1. Write the agent**
 
 ```bash
-code $COURSE/.github/agents/test-planner.agent.md
+code ~/agentic-copilot-course/.github/agents/test-planner.agent.md
 ```
 
 Add the following:
@@ -433,13 +434,13 @@ Recompute two rows by hand. If a risk number is not the product of its own state
 Run the identical "produce the test plan" prompt a second time, then diff:
 
 ```bash
-cd $COURSE && git diff docs/test-plan.md
+cd ~/agentic-copilot-course && git diff docs/test-plan.md
 ```
 
 Record what held and what moved. Typically the arithmetic and the scope rule are stable while wording varies and a borderline score occasionally flips. This is the central fact about agents: **a rubric constrains, it does not determine.** Everything on Days 5 and 6 is a response to this observation.
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 git add .github/agents/test-planner.agent.md docs/test-plan.md
 git commit -m "feat: test-planner agent and sprint test plan"
 ```
@@ -488,7 +489,7 @@ Real project signal — git churn — entered through a tool while the scoring f
 **1. Write the agent — deliberately with no MCP**
 
 ```bash
-code $COURSE/.github/agents/test-designer.agent.md
+code ~/agentic-copilot-course/.github/agents/test-designer.agent.md
 ```
 
 Add the following:
@@ -537,7 +538,7 @@ Open the design notes and check the BVA table against `api/openapi.yaml` yoursel
 **4. Run the generated specs**
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 npx playwright test tests/web/ --reporter=line
 ```
 
@@ -546,7 +547,7 @@ Expected: green. If anything fails, paste the failure back to the agent and have
 **5. Commit**
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 git add .github/agents/test-designer.agent.md docs/design-notes-task-creation.md tests/web/
 git commit -m "feat: test-designer agent and technique-driven task-creation suite"
 ```
@@ -565,7 +566,7 @@ git commit -m "feat: test-designer agent and technique-driven task-creation suit
 #### Stretch (if you finish early)
 
 ```bash
-grep -rl "task" $COURSE/tests/web/ | head
+grep -rl "task" ~/agentic-copilot-course/tests/web/ | head
 ```
 
 Open a pre-existing spec the agent claimed to overlap and confirm the new specs do not repeat its assertions. If they do:

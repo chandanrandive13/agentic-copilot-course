@@ -14,7 +14,8 @@
 > (installed with Git for Windows); they work as written, with one difference —
 > activating the Python virtual environment is `source .venv/Scripts/activate`
 > on Windows instead of `source .venv/bin/activate` (macOS/Linux).
-> Abbreviation used throughout: **`$COURSE`** = the course repository on your machine.
+> The course folder is **`~/agentic-copilot-course`** on every machine. If a command says a file
+> or folder is not found, run `cd ~/agentic-copilot-course` first, then try it again.
 
 | Lab | Title | Minutes |
 |---|---|---|
@@ -25,7 +26,7 @@ After Lab 16 and the n8n and Dify sessions there is an hour of catch-up. Finish 
 ## Start of Day 6: get today's updates (1 minute)
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 git checkout main
 git pull --no-rebase --no-edit -X ours https://github.com/kirtimaan-verity/agentic-copilot-course.git main
 git push origin main
@@ -52,7 +53,7 @@ git push origin main
 **1. Start the app and write the charter**
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 npm run start:api & npm run dev     # leave this terminal running; use a second terminal for the rest
 mkdir -p docs/sessions
 code docs/sessions/charter-task-list.md
@@ -73,7 +74,7 @@ The charter is the contract. Everything the agent is allowed to do is in it — 
 **2. Write the agent**
 
 ```bash
-code $COURSE/.github/agents/explorer.agent.md
+code ~/agentic-copilot-course/.github/agents/explorer.agent.md
 ```
 
 Add the following:
@@ -122,7 +123,7 @@ In the debrief we rejected bug B-3 (works as designed) and promoted B-1 to P1. U
 ```
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 git add .github/agents/explorer.agent.md docs/sessions/
 git commit -m "feat: exploratory testing agent with SBTM charter and session note"
 ```

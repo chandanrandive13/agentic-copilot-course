@@ -9,7 +9,7 @@
 To run the reference specs, copy them into the suite, run, and delete the copy:
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 cp solutions/lab09/task-creation-boundaries.ref.ts tests/web/task-creation-boundaries-ref.spec.ts
 npx playwright test tests/web/task-creation-boundaries-ref.spec.ts --reporter=line
 rm tests/web/task-creation-boundaries-ref.spec.ts

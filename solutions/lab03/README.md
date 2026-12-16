@@ -12,7 +12,7 @@ Use this after you have done Lab 03 yourself, to compare. Your own files stay wh
 The corrected files are named so that Playwright and pytest do **not** run them from this folder. Both pass when placed in the suite (checked against the seeded course database). To try one, copy it next to the original under a test name, run it, then delete the copy:
 
 ```bash
-cd $COURSE
+cd ~/agentic-copilot-course
 cp solutions/lab03/corrected/legacy_task_checks_corrected.py tests/api/test_legacy_corrected.py
 python -m pytest tests/api/test_legacy_corrected.py -q      # the API must be running: npm run start:api
 rm tests/api/test_legacy_corrected.py

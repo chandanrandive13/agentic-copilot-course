@@ -25,8 +25,8 @@ Node.js 24 LTS (22 or later), Python 3.11+, Git, the GitHub CLI (`gh`), VS Code 
 ## Set up (before Day 1)
 
 ```bash
-git clone <your copy of this repository> ~/copilot-agents-course
-cd ~/copilot-agents-course
+git clone <your copy of this repository> ~/agentic-copilot-course
+cd ~/agentic-copilot-course
 bash scripts/setup.sh
 ```
 
