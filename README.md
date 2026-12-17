@@ -44,3 +44,8 @@ npx playwright test tests/web/       # starts the API and web app itself if they
 ```
 
 Reset the data at any time with `node db/seed.js --clean`.
+
+
+----
+
+Thank you everyone!
