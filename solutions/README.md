@@ -20,5 +20,6 @@ Copies of files that normally live in `.github/` or `.vscode/` are kept here in 
 | Lab 13: coordinator agent | [lab13/](lab13/) | Where the live files are; example observations |
 | Lab 14: framework-free orchestrator | [lab14/](lab14/) | Where the live files are; how to run the finished `pipeline.py` |
 | Lab 15: merge gate | [lab15/](lab15/) | Where the live files are; example GO and NO-GO verdict files; the expected result of each run |
+| Lab 16: exploratory testing agent | [lab16/](lab16/) | Where the live files are; how to judge your own session note |
 
 Every runnable file here passes against the course app.

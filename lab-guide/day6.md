@@ -25,7 +25,7 @@ After Lab 16 and the n8n and Dify sessions there is an hour of catch-up. Finish 
 
 ## Start of Day 6: take the trainer's version (3 minutes)
 
-This replaces your local files with the course repository, which has Labs 01 to 15 solved. Your own work is saved first, on a local backup branch. You can run this block again at any time:
+This replaces your local files with the course repository, which has every lab solved, Lab 16 included. Your own work is saved first, on a local backup branch. You can run this block again at any time:
 
 ```bash
 cd ~/agentic-copilot-course
@@ -35,7 +35,7 @@ git branch backup-$(date +%d-%H%M)        # keeps your old files on a backup bra
 git fetch https://github.com/kirtimaan-verity/agentic-copilot-course.git main
 git checkout -B main FETCH_HEAD
 npm install
-ls .github/agents tools                   # expect 8 agents, and a pipeline folder in tools
+ls .github/agents tools                   # expect 9 agents, and a pipeline folder in tools
 ```
 
 Then reload VS Code (**Developer: Reload Window**). Your old files are on the branch whose name starts with `backup-`: run `git branch` to see it.
@@ -57,6 +57,8 @@ The solved files are in their real places. [solutions/README.md](../solutions/RE
 ---
 
 #### Steps
+
+> **The solution is already in your folder.** The charter, `explorer.agent.md` and an example session note came with today's update. To write them yourself, empty the first two files and follow the steps. To save time, read them in steps 1 and 2, then run the session in step 3.
 
 **1. Start the app and write the charter**
 

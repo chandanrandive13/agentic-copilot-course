@@ -1,6 +1,6 @@
 # Agentic AI for Automation Engineers with GitHub Copilot
 
-The course repository for the three-day programme by Verity Training Experts. It holds a small Task Manager application and its starting test suite. Over the three days you add the instructions, prompt files, agents, MCP servers, orchestrator and CI gate yourself. The Lab Guide tells you what to build and where.
+The course repository for the six-day programme by Verity Training Experts. It holds a small Task Manager application and its starting test suite. Over the six days you add the instructions, prompt files, agents, MCP servers, orchestrator and CI gate yourself. The Lab Guide tells you what to build and where.
 
 ## What is here
 
